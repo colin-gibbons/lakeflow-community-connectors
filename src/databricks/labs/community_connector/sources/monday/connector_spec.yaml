@@ -1,0 +1,36 @@
+# Monday.com Community Connector Spec
+# This file defines the specification for the connector including
+# connection parameters and allowlist options.
+
+# ============================================================================
+# Connection Parameters
+# These are provided when creating the Unity Catalog connection.
+# ============================================================================
+display_name: Monday.com
+connection:
+  parameters:
+    - name: api_token
+      type: string
+      required: true
+      secret: true
+      description: >
+        Monday.com personal API token. Generate one in Monday.com under your
+        avatar > Developers > My access tokens (or Administration > Connections
+        > API for an account-level token). The token is sent as the
+        Authorization header on every GraphQL request.
+
+    - name: api_version
+      type: string
+      required: false
+      description: >
+        Monday.com API version to pin via the API-Version header (format
+        YYYY-MM, e.g. 2026-04). Defaults to a known-good version. Override
+        only when you have validated the connector against a newer version.
+
+# ============================================================================
+# External Options Allowlist
+# These table-specific options must be included in the externalOptionsAllowList
+# parameter of the UC connection to allow them to be passed through.
+# Use a comma-separated string of option names.
+# ============================================================================
+external_options_allowlist: "board_ids,state,kind,page_size,request_timeout_seconds"

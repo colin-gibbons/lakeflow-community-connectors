@@ -1,0 +1,11 @@
+{
+    "boards": {"page_size": "25"},
+    "items": {"page_size": "25"},
+    "users": {"page_size": "25"},
+    "workspaces": {"page_size": "25"},
+    "teams": {},
+    "groups": {},
+    "tags": {},
+    "updates": {"page_size": "25"},
+    "activity_logs": {}
+}
